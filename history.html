@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会社の歩み | きかんし印刷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.history-intro {
+  background: var(--navy);
+  padding: 6rem 3rem;
+}
+.history-intro-inner {
+  max-width: 1160px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.history-intro-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 6vw, 80px);
+  font-weight: 300; color: var(--white); line-height: 1.1;
+}
+.history-intro-title em { color: var(--gold-light); font-style: italic; }
+.history-intro-text {
+  font-size: 14px; color: rgba(255,255,255,0.5);
+  line-height: 2.2; letter-spacing: 0.06em;
+}
+.history-count-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; margin-top: 2.5rem;
+  border: 1px solid rgba(184,154,80,0.2);
+}
+.history-count-item {
+  padding: 1.5rem; background: rgba(255,255,255,0.03);
+  text-align: center;
+}
+.history-count-num {
+  font-family: var(--font-display);
+  font-size: 48px; font-weight: 300; color: var(--white); line-height: 1;
+}
+.history-count-num sup { font-size: 20px; color: var(--gold); }
+.history-count-label {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.25em; color: rgba(255,255,255,0.3);
+  text-transform: uppercase; margin-top: 0.3rem;
+}
+
+/* TIMELINE */
+.timeline-section { padding: 7rem 3rem; }
+.timeline-inner { max-width: 900px; margin: 0 auto; }
+
+.timeline-era {
+  margin-bottom: 4rem;
+}
+.era-label {
+  font-family: var(--font-display);
+  font-size: 80px; font-weight: 300; line-height: 1;
+  color: rgba(10,31,68,0.08); letter-spacing: -0.03em;
+  margin-bottom: -1.5rem;
+}
+
+.timeline-events {
+  border-left: 2px solid var(--border);
+  padding-left: 3rem;
+  display: flex; flex-direction: column; gap: 0;
+}
+
+.timeline-event {
+  position: relative; padding: 2rem 0;
+  border-bottom: 1px solid rgba(10,31,68,0.07);
+}
+.timeline-event:last-child { border-bottom: none; }
+
+.timeline-event::before {
+  content: '';
+  position: absolute; left: -3.4rem;
+  top: 2.4rem;
+  width: 10px; height: 10px;
+  background: var(--white);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+}
+.timeline-event:hover::before { background: var(--gold); }
+
+.event-year {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.25em; color: var(--gold);
+  text-transform: uppercase; margin-bottom: 0.5rem;
+}
+
+.event-title {
+  font-size: 17px; font-weight: 700;
+  color: var(--navy); letter-spacing: 0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.event-desc {
+  font-size: 13px; color: var(--muted);
+  line-height: 1.9; letter-spacing: 0.04em;
+}
+
+/* Print History Note */
+.print-history {
+  background: var(--navy); padding: 6rem 3rem;
+}
+.print-history-inner {
+  max-width: 1160px; margin: 0 auto;
+}
+.print-history-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300; color: var(--white); margin-bottom: 3rem;
+}
+.print-history-title em { color: var(--gold); font-style: italic; }
+.print-history-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+}
+.phg-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(184,154,80,0.1);
+  padding: 2rem 1.5rem;
+}
+.phg-year {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.2em; color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+.phg-title {
+  font-size: 14px; font-weight: 700; color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.phg-desc {
+  font-size: 11px; color: rgba(255,255,255,0.35);
+  line-height: 1.9; letter-spacing: 0.04em;
+}
+
+@media (max-width: 960px) {
+  .history-intro-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .history-intro { padding: 4rem 1.5rem; }
+  .timeline-section { padding: 5rem 1.5rem; }
+  .print-history { padding: 4rem 1.5rem; }
+  .print-history-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .print-history-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="label">History</span>
+    <h1 class="section-title">会社の<em style="font-style:italic;color:var(--gold-light)">歩み</em></h1>
+  </div>
+  <div class="page-hero-bg-text">History</div>
+</div>
+
+<!-- INTRO -->
+<div class="history-intro">
+  <div class="history-intro-inner">
+    <div>
+      <h2 class="history-intro-title">75年の<br><em>歴史と</em><br>実績。</h2>
+      <div class="history-count-grid">
+        <div class="history-count-item">
+          <div class="history-count-num">1949<sup>年</sup></div>
+          <div class="history-count-label">Founded</div>
+        </div>
+        <div class="history-count-item">
+          <div class="history-count-num">75<sup>年</sup></div>
+          <div class="history-count-label">History</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="history-intro-text">
+        1949年1月29日、北海道機関紙印刷所として札幌・手稲に創業。以来75年にわたり、北海道の印刷文化を支え続けてきました。<br><br>
+        活版印刷の時代からDTPへ、そしてデジタルメディアの時代へ——印刷技術の変革とともに歩んできた私たちの歴史は、北海道の産業・文化・教育を印刷という形で支えてきた歩みでもあります。<br><br>
+        これからも、「伝えること」の本質を大切にしながら、新しい時代の印刷とメディアを追求していきます。
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="section-inner" style="max-width:1160px">
+    <div class="section-head">
+      <div>
+        <span class="label">Timeline</span>
+        <h2 class="section-title">沿　<em>革</em></h2>
+      </div>
+    </div>
+  </div>
+  <div class="timeline-inner">
+
+    <div class="timeline-era">
+      <div class="era-label">1940s</div>
+      <div class="timeline-events">
+        <div class="timeline-event">
+          <div class="event-year">1949.01.29</div>
+          <div class="event-title">創業</div>
+          <div class="event-desc">北海道機関紙印刷所として、札幌市手稲区曙に創業。活版印刷を中心に、地域の印刷需要に応える。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-era">
+      <div class="era-label">1960s</div>
+      <div class="timeline-events">
+        <div class="timeline-event">
+          <div class="event-year">1960s</div>
+          <div class="event-title">事業拡大</div>
+          <div class="event-desc">地域の印刷需要の拡大に伴い、設備・人員を増強。機関紙・会報誌を中心とした印刷受注が本格化。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-era">
+      <div class="era-label">1970s</div>
+      <div class="timeline-events">
+        <div class="timeline-event">
+          <div class="event-year">1970s</div>
+          <div class="event-title">オフセット印刷機導入</div>
+          <div class="event-desc">オフセット印刷機の導入により、表現力と品質が大幅に向上。カラー印刷対応の幅が広がる。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-era">
+      <div class="era-label">1980s</div>
+      <div class="timeline-events">
+        <div class="timeline-event">
+          <div class="event-year">1980s</div>
+          <div class="event-title">製本・発送部門の整備</div>
+          <div class="event-desc">製本・仕上げ・発送を一貫して社内で行う体制を整備。ワンストップ対応が可能に。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-era">
+      <div class="era-label">1990s</div>
+      <div class="timeline-events">
+        <div class="timeline-event">
+          <div class="event-year">1990s</div>
+          <div class="event-title">DTP部門設立</div>
+          <div class="event-desc">デジタル製版・DTP制作部門を設置。MacintoshによるDTPシステムを導入し、デジタル化に対応。</div>
+        </div>
+        <div class="timeline-event">
+          <div class="event-year">1990s 後半</div>
+          <div class="event-title">JAGAT認証取得</div>
+          <div class="event-desc">JAGAT認証DTPエキスパートを取得。技術品質の対外的な認定を受ける。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-era">
+      <div class="era-label">2000s</div>
+      <div class="timeline-events">
+        <div class="timeline-event">
+          <div class="event-year">2000s</div>
+          <div class="event-title">米里工場開設</div>
+          <div class="event-desc">札幌市白石区米里に第2工場を開設。生産体制を大幅に強化し、大量印刷への対応力が向上。</div>
+        </div>
+        <div class="timeline-event">
+          <div class="event-year">2000s</div>
+          <div class="event-title">色評価士（道内初）</div>
+          <div class="event-desc">JAGAT認証色評価士を北海道内で初めて取得。色管理のスペシャリストとして高い専門性を確立。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-era">
+      <div class="era-label">2010s</div>
+      <div class="timeline-events">
+        <div class="timeline-event">
+          <div class="event-year">2010s</div>
+          <div class="event-title">オンデマンド印刷・バリアブル印刷対応</div>
+          <div class="event-desc">小ロット・個別化印刷への対応力を強化。多様化する顧客ニーズに応える体制が整う。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-era">
+      <div class="era-label">2020s</div>
+      <div class="timeline-events">
+        <div class="timeline-event">
+          <div class="event-year">2020s</div>
+          <div class="event-title">メディア事業への参入</div>
+          <div class="event-desc">ウェブサイト制作・ECサイト・電子ブック・動画制作など、デジタルメディア事業を本格展開。印刷とデジタルの融合を推進。</div>
+        </div>
+        <div class="timeline-event">
+          <div class="event-year">現在</div>
+          <div class="event-title">創業75周年</div>
+          <div class="event-desc">創業から75年。55名のスタッフと2拠点体制で、これからも北海道の印刷・メディアを支え続けます。</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRINT HISTORY -->
+<div class="print-history">
+  <div class="print-history-inner">
+    <span class="label">印刷の歴史と歩み</span>
+    <h2 class="print-history-title">印刷技術の<em>変遷</em>とともに</h2>
+    <div class="print-history-grid">
+      <div class="phg-item">
+        <div class="phg-year">〜1960s</div>
+        <div class="phg-title">活版印刷時代</div>
+        <div class="phg-desc">鉛の活字を組み合わせ、インクを転写する伝統的な印刷技術。創業期の主力工法。</div>
+      </div>
+      <div class="phg-item">
+        <div class="phg-year">1970〜1990s</div>
+        <div class="phg-title">オフセット時代</div>
+        <div class="phg-desc">版からゴムブランケットを介して印刷する方式。高品質・大量印刷が可能に。</div>
+      </div>
+      <div class="phg-item">
+        <div class="phg-year">1990〜2000s</div>
+        <div class="phg-title">DTP革命</div>
+        <div class="phg-desc">コンピュータによるデジタル製版が普及。デザインと印刷の垣根が取り払われた。</div>
+      </div>
+      <div class="phg-item">
+        <div class="phg-year">2010s〜</div>
+        <div class="phg-title">デジタル融合時代</div>
+        <div class="phg-desc">オンデマンド・バリアブル印刷とWebメディアが融合。One to Oneコミュニケーションが実現。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="nav_footer.js"></script>
+</body>
+</html>

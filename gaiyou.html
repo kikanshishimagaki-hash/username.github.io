@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会社概要 | きかんし印刷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.overview-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: start;
+}
+.overview-table { width: 100%; border-collapse: collapse; }
+.overview-table tr {
+  border-bottom: 1px solid rgba(10,31,68,0.08);
+}
+.overview-table tr:first-child { border-top: 1px solid rgba(10,31,68,0.08); }
+.overview-table th {
+  width: 160px; padding: 1.3rem 0;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); text-align: left;
+  font-weight: 400; vertical-align: top;
+}
+.overview-table td {
+  padding: 1.3rem 0 1.3rem 1rem;
+  font-size: 14px; color: var(--navy);
+  letter-spacing: 0.04em; line-height: 1.9;
+  vertical-align: top;
+}
+.badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.badge {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  background: var(--gold-pale); color: var(--navy);
+  border: 1px solid rgba(184,154,80,0.4);
+}
+
+.overview-right { display: flex; flex-direction: column; gap: 2rem; }
+
+.info-card {
+  background: var(--white);
+  border: 1px solid rgba(10,31,68,0.08);
+  padding: 2rem;
+}
+.info-card-title {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.info-card p { font-size: 13px; color: var(--muted); line-height: 2; letter-spacing: 0.04em; }
+.info-card strong { color: var(--navy); font-weight: 700; }
+
+.map-placeholder {
+  width: 100%; aspect-ratio: 16/9;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.map-placeholder::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg, rgba(184,154,80,0.08) 0, rgba(184,154,80,0.08) 1px,
+      transparent 1px, transparent 40px
+    ),
+    repeating-linear-gradient(
+      0deg, rgba(184,154,80,0.08) 0, rgba(184,154,80,0.08) 1px,
+      transparent 1px, transparent 40px
+    );
+}
+.map-pin-group { text-align: center; position: relative; z-index: 1; }
+.map-pin {
+  width: 20px; height: 20px;
+  background: var(--gold); border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  margin: 0 auto 1rem;
+  box-shadow: 0 0 0 6px rgba(184,154,80,0.2);
+}
+.map-label {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.2em; color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+}
+
+.cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.cert-item {
+  background: var(--navy);
+  padding: 1.5rem; text-align: center;
+}
+.cert-item .cert-title {
+  font-size: 13px; font-weight: 700; color: var(--white);
+  letter-spacing: 0.02em; margin-bottom: 0.4rem;
+}
+.cert-item .cert-sub {
+  font-size: 10px; color: rgba(255,255,255,0.4);
+  letter-spacing: 0.06em; line-height: 1.8;
+}
+
+@media (max-width: 960px) {
+  .overview-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .cert-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="label">Company Profile</span>
+    <h1 class="section-title">会社<em style="font-style:italic;color:var(--gold-light)">概要</em></h1>
+  </div>
+  <div class="page-hero-bg-text">Profile</div>
+</div>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">EST. 1949<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">SAPPORO, HOKKAIDO<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">55 EMPLOYEES<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">CAPITAL ¥80,000,000<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">2 LOCATIONS<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">JAGAT CERTIFIED<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">EST. 1949<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">SAPPORO, HOKKAIDO<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">55 EMPLOYEES<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">CAPITAL ¥80,000,000<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">2 LOCATIONS<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">JAGAT CERTIFIED<span class="marquee-dot">◆</span></span>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <span class="label">About Us</span>
+        <h2 class="section-title">会社<em>情報</em></h2>
+      </div>
+    </div>
+
+    <div class="overview-grid">
+      <div>
+        <table class="overview-table">
+          <tr>
+            <th>名　称</th>
+            <td>株式会社 北海道機関紙印刷所<br>
+              <small style="color:var(--muted);font-size:11px">KIKANSHI PRINT CO., Ltd.</small>
+            </td>
+          </tr>
+          <tr>
+            <th>代表者</th>
+            <td>長谷川 弘美</td>
+          </tr>
+          <tr>
+            <th>創　業</th>
+            <td>1949年1月29日</td>
+          </tr>
+          <tr>
+            <th>資本金</th>
+            <td>8,000万円</td>
+          </tr>
+          <tr>
+            <th>従業員数</th>
+            <td>55名</td>
+          </tr>
+          <tr>
+            <th>本社工場</th>
+            <td>
+              〒006-0832<br>
+              札幌市手稲区曙２条３丁目2-34<br>
+              TEL：011-686-6141<br>
+              FAX：011-676-6684
+            </td>
+          </tr>
+          <tr>
+            <th>米里工場</th>
+            <td>
+              〒003-0873<br>
+              札幌市白石区米里３条２丁目5-3<br>
+              TEL：011-879-5535<br>
+              FAX：011-871-3356
+            </td>
+          </tr>
+          <tr>
+            <th>主な業務</th>
+            <td>
+              印刷事業・DTPデザイン<br>
+              製本・発送・メディア事業
+            </td>
+          </tr>
+          <tr>
+            <th>資　格</th>
+            <td>
+              <div class="badge-row">
+                <span class="badge">JAGAT DTPエキスパート（マイスター）</span>
+                <span class="badge">JAGAT 色評価士（道内初）</span>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="overview-right">
+        <div class="info-card">
+          <div class="info-card-title">本社工場</div>
+          <div class="map-placeholder">
+            <div class="map-pin-group">
+              <div class="map-pin"></div>
+              <div class="map-label">Teine, Sapporo</div>
+            </div>
+          </div>
+          <p style="margin-top:1rem">
+            <strong>〒006-0832</strong><br>
+            札幌市手稲区曙２条３丁目2-34<br>
+            TEL：<a href="tel:0116866141" style="color:var(--gold)">011-686-6141</a>
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-title">認定・資格</div>
+          <div class="cert-grid">
+            <div class="cert-item">
+              <div class="cert-title">DTPエキスパート<br>マイスター</div>
+              <div class="cert-sub">JAGAT認証</div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-title">色評価士</div>
+              <div class="cert-sub">JAGAT認証<br>道内初取得</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card" style="background:var(--navy)">
+          <div class="info-card-title">代表メッセージ</div>
+          <p style="color:rgba(255,255,255,0.6)">
+            1949年の創業より、北海道の印刷文化を支え続けて参りました。<br>
+            時代の変化に合わせながら、印刷の本質——「伝えること」の力——を大切に、これからも歩み続けます。
+          </p>
+          <p style="margin-top:1rem;font-family:var(--font-display);font-size:18px;color:var(--gold);font-style:italic">
+            代表取締役 長谷川 弘美
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="nav_footer.js"></script>
+</body>
+</html>

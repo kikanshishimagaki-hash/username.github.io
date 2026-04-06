@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>きかんし印刷 | 北海道の印刷会社</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ===== HERO ===== */
+.hero {
+  padding-top: 64px;
+  min-height: 100vh;
+  background: var(--navy);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 30% 50%, rgba(26,68,148,0.5) 0%, transparent 70%),
+    repeating-linear-gradient(
+      90deg, rgba(184,154,80,0.04) 0, rgba(184,154,80,0.04) 1px,
+      transparent 1px, transparent 80px
+    ),
+    repeating-linear-gradient(
+      0deg, rgba(184,154,80,0.04) 0, rgba(184,154,80,0.04) 1px,
+      transparent 1px, transparent 80px
+    );
+  pointer-events: none;
+}
+
+.hero-left {
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 5rem 4rem 5rem 5rem;
+  position: relative; z-index: 2;
+}
+
+.hero-tagline {
+  font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.4em;
+  color: var(--gold); text-transform: uppercase;
+  margin-bottom: 2rem;
+  opacity: 0; animation: slideUp 0.8s 0.2s ease forwards;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 6.5vw, 92px);
+  font-weight: 300; line-height: 1.06;
+  color: var(--white); letter-spacing: -0.01em;
+  opacity: 0; animation: slideUp 0.8s 0.4s ease forwards;
+}
+
+.hero-title em {
+  font-style: italic; color: var(--gold-light);
+  display: block;
+}
+
+.hero-subtitle {
+  margin-top: 2rem;
+  font-size: 14px; color: rgba(255,255,255,0.55);
+  line-height: 2; letter-spacing: 0.06em;
+  max-width: 380px;
+  opacity: 0; animation: slideUp 0.8s 0.6s ease forwards;
+}
+
+.hero-actions {
+  margin-top: 3rem; display: flex; gap: 1rem; flex-wrap: wrap;
+  opacity: 0; animation: slideUp 0.8s 0.8s ease forwards;
+}
+
+.hero-right {
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  padding: 5rem 5rem 5rem 3rem;
+  position: relative; z-index: 2;
+  border-left: 1px solid rgba(184,154,80,0.15);
+}
+
+.hero-stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; width: 100%;
+  border: 1px solid rgba(184,154,80,0.2);
+  opacity: 0; animation: slideUp 0.8s 0.6s ease forwards;
+}
+
+.stat-item {
+  padding: 2rem 1.8rem;
+  background: rgba(255,255,255,0.03);
+  transition: background 0.3s;
+  border: 1px solid rgba(184,154,80,0.08);
+}
+.stat-item:hover { background: rgba(255,255,255,0.06); }
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 58px; line-height: 1;
+  color: var(--white); font-weight: 300;
+}
+.stat-num sup { font-size: 22px; color: var(--gold); vertical-align: top; margin-top: 8px; display: inline-block; }
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 9px; letter-spacing: 0.25em;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase; margin-top: 0.4rem;
+}
+
+.hero-note {
+  margin-top: 2.5rem;
+  font-size: 11px; color: rgba(255,255,255,0.25);
+  letter-spacing: 0.08em; line-height: 2;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(184,154,80,0.15);
+  width: 100%;
+  opacity: 0; animation: slideUp 0.8s 0.8s ease forwards;
+}
+
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  opacity: 0; animation: fadeIn 1s 1.5s ease forwards;
+}
+.hero-scroll span {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollAnim 2s ease-in-out infinite;
+}
+@keyframes scrollAnim {
+  0%,100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* ===== SERVICES PREVIEW ===== */
+.services-preview { background: var(--white); }
+
+.services-list {
+  display: flex; flex-direction: column;
+  border: 1px solid rgba(10,31,68,0.1);
+}
+
+.service-row {
+  display: grid; grid-template-columns: 80px 1fr 1fr auto;
+  align-items: center; gap: 2rem;
+  padding: 2rem 2.5rem;
+  border-bottom: 1px solid rgba(10,31,68,0.07);
+  transition: background 0.25s;
+  text-decoration: none; color: inherit;
+}
+.service-row:last-child { border-bottom: none; }
+.service-row:hover { background: var(--off-white); }
+.service-row:hover .row-arrow { transform: translateX(4px); color: var(--gold); }
+
+.row-num {
+  font-family: var(--font-display);
+  font-size: 36px; font-weight: 300;
+  color: rgba(10,31,68,0.12);
+}
+
+.row-name {
+  font-size: 17px; font-weight: 700;
+  letter-spacing: 0.02em; color: var(--navy);
+}
+
+.row-desc {
+  font-size: 12px; color: var(--muted);
+  letter-spacing: 0.04em; line-height: 1.8;
+}
+
+.row-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; }
+.tag {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(10,31,68,0.15);
+  color: var(--muted);
+}
+
+.row-arrow {
+  font-size: 18px; color: rgba(10,31,68,0.2);
+  transition: transform 0.25s, color 0.25s;
+  margin-left: 1rem;
+}
+
+/* ===== FEATURE STRIP ===== */
+.feature-strip {
+  background: var(--navy);
+  padding: 7rem 3rem;
+}
+.feature-strip .section-title { color: var(--white); }
+.feature-strip .section-num { color: rgba(255,255,255,0.2); }
+
+.features-3col {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; margin-top: 4rem;
+}
+
+.feat-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(184,154,80,0.12);
+  padding: 2.5rem 2rem;
+  transition: background 0.3s;
+}
+.feat-card:hover { background: rgba(255,255,255,0.07); }
+
+.feat-icon {
+  font-family: var(--font-display);
+  font-size: 40px; font-weight: 300;
+  color: var(--gold); opacity: 0.6;
+  margin-bottom: 1.5rem;
+}
+
+.feat-title {
+  font-size: 16px; font-weight: 700;
+  color: var(--white); margin-bottom: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.feat-desc {
+  font-size: 12px; color: rgba(255,255,255,0.45);
+  line-height: 2; letter-spacing: 0.04em;
+}
+
+/* ===== CTA ===== */
+.cta-section {
+  background: var(--gold-pale);
+  padding: 7rem 3rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: 'CONTACT';
+  position: absolute; bottom: -0.1em; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 160px; font-weight: 600;
+  color: rgba(10,31,68,0.04);
+  white-space: nowrap; pointer-events: none;
+}
+.cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 300; color: var(--navy);
+  margin-bottom: 1rem;
+}
+.cta-title em { font-style: italic; color: var(--gold); }
+.cta-sub {
+  font-size: 14px; color: var(--muted);
+  letter-spacing: 0.06em; line-height: 2; margin-bottom: 3rem;
+}
+.cta-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.tel-display {
+  font-family: var(--font-display);
+  font-size: 40px; font-weight: 300; color: var(--navy);
+  letter-spacing: 0.05em; display: block;
+  margin-top: 2.5rem;
+}
+.tel-note { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; margin-top: 0.5rem; }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left { padding: 4rem 2rem 3rem; }
+  .hero-right { padding: 3rem 2rem 4rem; border-left: none; border-top: 1px solid rgba(184,154,80,0.15); }
+  .service-row { grid-template-columns: 60px 1fr; }
+  .row-desc, .row-tags, .row-arrow { display: none; }
+  .features-3col { grid-template-columns: 1fr; }
+  .feature-strip { padding: 5rem 1.5rem; }
+  .cta-section { padding: 5rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tagline">Est. 1949 &mdash; Sapporo, Hokkaido</p>
+    <h1 class="hero-title">
+      北海道の<br>
+      <em>印刷を、</em><br>
+      担う会社。
+    </h1>
+    <p class="hero-subtitle">
+      オフセット・オンデマンド・DTPデザインから<br>
+      製本・発送・Webメディアまで。<br>
+      印刷のすべてをワンストップでお届けします。
+    </p>
+    <div class="hero-actions">
+      <a href="gyoumu.html" class="btn-gold">事業内容を見る →</a>
+      <a href="otoiawase.html" class="btn-outline-white">お問い合わせ</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">75<sup>年</sup></div>
+        <div class="stat-label">Years of History</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">55<sup>名</sup></div>
+        <div class="stat-label">Employees</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2<sup>拠点</sup></div>
+        <div class="stat-label">Locations</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8<sup>千万</sup></div>
+        <div class="stat-label">Capital</div>
+      </div>
+    </div>
+    <div class="hero-note">
+      JAGAT認証 DTPエキスパート（マイスター）<br>
+      JAGAT認証 色評価士（道内初取得）
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">OFFSET PRINT<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">ON DEMAND<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">DTP DESIGN<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">BOOKBINDING<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">COLOR NEWSPAPER<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">WEB MEDIA<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">VARIABLE PRINT<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">OFFSET PRINT<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">ON DEMAND<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">DTP DESIGN<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">BOOKBINDING<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">COLOR NEWSPAPER<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">WEB MEDIA<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">VARIABLE PRINT<span class="marquee-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- SERVICES PREVIEW -->
+<section class="section services-preview">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <span class="label">Our Services</span>
+        <h2 class="section-title">事業<em>内容</em></h2>
+      </div>
+      <span class="section-num">01 / 03</span>
+    </div>
+    <div class="services-list">
+      <a href="gyoumu.html#offset" class="service-row">
+        <div class="row-num">01</div>
+        <div class="row-name">印刷事業</div>
+        <div class="row-desc">オフセット・オンデマンド・カラー新聞輪転・バリアブル印刷に対応</div>
+        <div class="row-tags">
+          <span class="tag">Offset</span>
+          <span class="tag">On-demand</span>
+          <span class="tag">Variable</span>
+        </div>
+        <div class="row-arrow">→</div>
+      </a>
+      <a href="gyoumu.html#dtp" class="service-row">
+        <div class="row-num">02</div>
+        <div class="row-name">DTP・デザイン</div>
+        <div class="row-desc">版下作成・組版・グラフィックデザイン・ロゴ制作</div>
+        <div class="row-tags">
+          <span class="tag">DTP</span>
+          <span class="tag">Graphic</span>
+          <span class="tag">Logo</span>
+        </div>
+        <div class="row-arrow">→</div>
+      </a>
+      <a href="gyoumu.html#seihon" class="service-row">
+        <div class="row-num">03</div>
+        <div class="row-name">製本・発送</div>
+        <div class="row-desc">中綴じ・無線・アジロ綴じ等、各種仕上げ加工から発送まで</div>
+        <div class="row-tags">
+          <span class="tag">Binding</span>
+          <span class="tag">Dispatch</span>
+        </div>
+        <div class="row-arrow">→</div>
+      </a>
+      <a href="gyoumu.html#media" class="service-row">
+        <div class="row-num">04</div>
+        <div class="row-name">メディア事業</div>
+        <div class="row-desc">Webサイト制作・ECサイト・電子ブック・動画撮影編集</div>
+        <div class="row-tags">
+          <span class="tag">Web</span>
+          <span class="tag">EC</span>
+          <span class="tag">Video</span>
+        </div>
+        <div class="row-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE STRIP -->
+<section class="feature-strip">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <span class="label" style="color:var(--gold)">Why Kikanshi</span>
+        <h2 class="section-title" style="color:var(--white)">選ばれる<em>理由</em></h2>
+      </div>
+      <span class="section-num" style="color:rgba(255,255,255,0.2)">02 / 03</span>
+    </div>
+    <div class="features-3col">
+      <div class="feat-card">
+        <div class="feat-icon">I</div>
+        <h3 class="feat-title">75年の実績と信頼</h3>
+        <p class="feat-desc">1949年の創業以来、北海道の印刷文化を支え続けてきました。長年の経験と実績が、高品質な印刷を生み出します。</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">II</div>
+        <h3 class="feat-title">ワンストップ対応</h3>
+        <p class="feat-desc">企画・デザインから印刷・製本・発送まで。すべての工程を自社で一貫対応するため、スムーズで品質の安定した仕上がりをお約束します。</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">III</div>
+        <h3 class="feat-title">専門資格保有スタッフ</h3>
+        <p class="feat-desc">JAGAT認証DTPエキスパート（マイスター）および道内初のJAGAT認証色評価士が在籍。高い専門性で最適な印刷をご提案します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-inner">
+    <span class="label" style="text-align:center;display:block">Contact Us</span>
+    <h2 class="cta-title">印刷の<em>ご相談、</em><br>お気軽にどうぞ。</h2>
+    <p class="cta-sub">小ロットから大量印刷まで、まずはお気軽にご相談ください。</p>
+    <div class="cta-actions">
+      <a href="otoiawase.html" class="btn-gold">お問い合わせフォーム →</a>
+      <a href="qanda.html" class="btn-outline-gold">よくある質問</a>
+    </div>
+    <a href="tel:0116866141" class="tel-display">011-686-6141</a>
+    <p class="tel-note">平日 9:00〜18:00 / 本社工場</p>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="nav_footer.js"></script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>よくある質問 | きかんし印刷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.faq-layout {
+  display: grid; grid-template-columns: 220px 1fr;
+  gap: 5rem; align-items: start;
+}
+
+.faq-nav {
+  position: sticky; top: 90px;
+}
+.faq-nav-title {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.faq-nav ul { list-style: none; }
+.faq-nav li { margin-bottom: 0; }
+.faq-nav a {
+  display: block; padding: 0.7rem 0;
+  font-size: 13px; color: var(--muted);
+  text-decoration: none; letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(10,31,68,0.07);
+  transition: color 0.2s, padding-left 0.2s;
+}
+.faq-nav a:hover { color: var(--navy); padding-left: 0.5rem; }
+
+.faq-category { margin-bottom: 4rem; }
+
+.faq-cat-title {
+  font-family: var(--font-display);
+  font-size: 28px; font-weight: 300; color: var(--navy);
+  margin-bottom: 1.5rem; padding-bottom: 1rem;
+  border-bottom: 2px solid var(--gold);
+  display: flex; align-items: center; gap: 1rem;
+}
+.faq-cat-title em { font-style: normal; font-size: 13px; color: var(--gold); font-family: var(--font-mono); letter-spacing: 0.2em; }
+
+.faq-item {
+  border-bottom: 1px solid rgba(10,31,68,0.08);
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%; background: none; border: none;
+  text-align: left; cursor: pointer;
+  padding: 1.5rem 0;
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 1rem;
+  font-family: var(--font-body);
+}
+
+.faq-q-text {
+  font-size: 15px; font-weight: 700;
+  color: var(--navy); letter-spacing: 0.02em;
+  line-height: 1.6; text-align: left;
+  display: flex; align-items: flex-start; gap: 0.8rem;
+}
+.faq-q-text::before {
+  content: 'Q';
+  font-family: var(--font-display); font-size: 20px;
+  font-weight: 300; color: var(--gold);
+  line-height: 1.2; flex-shrink: 0;
+}
+
+.faq-toggle {
+  width: 24px; height: 24px; flex-shrink: 0;
+  border: 1px solid var(--border); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+  margin-top: 2px;
+  font-size: 14px; color: var(--gold);
+  font-family: var(--font-mono);
+}
+.faq-question[aria-expanded="true"] .faq-toggle {
+  background: var(--gold); color: var(--navy);
+  border-color: var(--gold);
+}
+
+.faq-answer {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.faq-answer-inner {
+  padding: 0 0 1.8rem 2.2rem;
+  display: flex; gap: 0.8rem;
+}
+.faq-answer-inner::before {
+  content: 'A';
+  font-family: var(--font-display); font-size: 20px;
+  font-weight: 300; color: var(--navy-light);
+  line-height: 1.2; flex-shrink: 0;
+}
+.faq-answer-text {
+  font-size: 14px; color: var(--muted);
+  line-height: 2; letter-spacing: 0.04em;
+}
+
+.faq-contact-strip {
+  background: var(--navy);
+  padding: 4rem 3rem; margin-top: 4rem;
+  text-align: center;
+}
+.faq-contact-strip h3 {
+  font-family: var(--font-display); font-size: 28px;
+  font-weight: 300; color: var(--white); margin-bottom: 0.8rem;
+}
+.faq-contact-strip h3 em { color: var(--gold); font-style: italic; }
+.faq-contact-strip p { font-size: 13px; color: rgba(255,255,255,0.5); letter-spacing: 0.06em; margin-bottom: 2rem; }
+
+@media (max-width: 960px) {
+  .faq-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .faq-nav { position: static; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="label">FAQ</span>
+    <h1 class="section-title">よくある<em style="font-style:italic;color:var(--gold-light)">質問</em></h1>
+  </div>
+  <div class="page-hero-bg-text">FAQ</div>
+</div>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="faq-layout">
+
+      <!-- NAV -->
+      <div class="faq-nav">
+        <div class="faq-nav-title">カテゴリ</div>
+        <ul>
+          <li><a href="#cat-order">ご注文について</a></li>
+          <li><a href="#cat-data">データ入稿について</a></li>
+          <li><a href="#cat-price">料金・お支払いについて</a></li>
+          <li><a href="#cat-delivery">納期・配送について</a></li>
+          <li><a href="#cat-design">デザインについて</a></li>
+          <li><a href="#cat-other">その他</a></li>
+        </ul>
+      </div>
+
+      <!-- FAQ LIST -->
+      <div>
+
+        <div class="faq-category" id="cat-order">
+          <h2 class="faq-cat-title">ご注文について <em>Order</em></h2>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              <span class="faq-q-text">どのような印刷物に対応していますか？</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">書籍・雑誌・新聞・名刺・チラシ・ポスター・パンフレット・封筒・伝票・横断幕・シール・ラベルなど、幅広い印刷物に対応しています。特殊な印刷物についてもお気軽にご相談ください。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              <span class="faq-q-text">最小ロットはどのくらいですか？</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">印刷物の種類によって異なります。オンデマンド印刷であれば1部から対応可能です。オフセット印刷は印刷物の種類・サイズによって最小ロットが変わります。まずはお問い合わせください。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              <span class="faq-q-text">見積もりは無料ですか？</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">はい、お見積もりは無料です。お問い合わせフォームまたはお電話にてお気軽にご相談ください。仕様（サイズ・用紙・部数・加工等）が決まっていない場合でも、概算のご案内が可能です。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              <span class="faq-q-text">急ぎの注文にも対応できますか？</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">可能な限り対応いたします。お急ぎの場合はまずお電話にてご相談ください。印刷物の種類・数量・仕様によって対応可否が変わりますが、スケジュールを確認の上、最善の方法をご提案します。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-category" id="cat-data">
+          <h2 class="faq-cat-title">データ入稿について <em>Data</em></h2>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              <span class="faq-q-text">入稿データの形式は何に対応していますか？</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">PDF、Adobe Illustrator（AI）、Adobe InDesign（INDD）、Adobe Photoshop（PSD）等に対応しています。また、Microsoft Word・Excelなどのオフィス系データからの組版も承ります。データ形式についてはお気軽にご相談ください。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              <span class="faq-q-text">データがない場合でも対応できますか？</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">はい、デザイン・DTP部門が対応いたします。手書きの原稿や紙資料、テキストデータなどからのデザイン・版下作成も承っています。お気軽にご相談ください。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              <span class="faq-q-text">データのチェックはしてもらえますか？</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">はい、入稿データの確認・チェックを行っています。印刷に適したデータかどうか、解像度・カラーモード・文字のアウトライン化等を確認し、問題がある場合はご連絡します。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-category" id="cat-price">
+          <h2 class="faq-cat-title">料金・お支払いについて <em>Price</em></h2>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              <span class="faq-q-text">料金はどのように決まりますか？</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">印刷物の種類・サイズ・用紙・部数・カラー/モノクロ・加工内容などによって料金が決まります。詳しくはお見積もりをご依頼ください。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              <span class="faq-q-text">お支払い方法は何がありますか？</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">銀行振込・請求書払い（掛け払い）に対応しています。詳しくはお問い合わせください。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-category" id="cat-delivery">
+          <h2 class="faq-cat-title">納期・配送について <em>Delivery</em></h2>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              <span class="faq-q-text">標準的な納期はどのくらいですか？</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">印刷物の種類・部数・仕様によって異なります。一般的なオフセット印刷物では、校了（最終確認）後5〜10営業日が目安です。お急ぎの場合はご相談ください。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              <span class="faq-q-text">配送はどこまで対応できますか？</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">工場からの配送は全国対応可能です。また、大量部数の仕分け・封入・個別発送も承っています。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-category" id="cat-design">
+          <h2 class="faq-cat-title">デザインについて <em>Design</em></h2>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              <span class="faq-q-text">デザインから依頼できますか？</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">はい、DTP・デザイン部門にて対応しています。名刺・チラシ・パンフレット・ポスター・ロゴ・キャラクターデザインなど幅広く承ります。ご要望・イメージをお聞きし、最適なデザインをご提案します。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              <span class="faq-q-text">校正・色校正はありますか？</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">はい、ご要望に応じて校正刷り・色校正に対応しています。当社にはJAGAT認証色評価士（道内初）が在籍しており、正確な色管理のもとで印刷を行います。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-category" id="cat-other">
+          <h2 class="faq-cat-title">その他 <em>Other</em></h2>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              <span class="faq-q-text">ウェブサイト制作も依頼できますか？</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">はい、メディア事業部門にてウェブサイト作成・運営・保守管理、バナー作成、ECサイト制作、電子ブック制作、動画撮影・編集に対応しています。印刷物とWebを連携したトータルな制作物のご相談も歓迎です。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+              <span class="faq-q-text">工場見学はできますか？</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">ご希望の方はお問い合わせください。事前にご連絡いただいた上でご案内いたします。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-contact-strip">
+          <h3>解決しない場合は<em>お気軽に</em></h3>
+          <p>上記で解決しない場合は、お問い合わせフォームまたはお電話にてご連絡ください。</p>
+          <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap">
+            <a href="otoiawase.html" class="btn-gold">お問い合わせフォーム →</a>
+            <a href="tel:0116866141" class="btn-outline-white">011-686-6141</a>
+          </div>
+        </div>
+
+      </div><!-- end faq main -->
+    </div><!-- end layout -->
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="nav_footer.js"></script>
+<script>
+function toggleFaq(btn) {
+  const expanded = btn.getAttribute('aria-expanded') === 'true';
+  const answer = btn.nextElementSibling;
+  btn.setAttribute('aria-expanded', !expanded);
+  btn.querySelector('.faq-toggle').textContent = expanded ? '+' : '−';
+  if (!expanded) {
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  } else {
+    answer.style.maxHeight = '0';
+  }
+}
+</script>
+</body>
+</html>

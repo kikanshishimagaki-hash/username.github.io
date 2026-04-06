@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>事業内容 | きかんし印刷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.service-block {
+  padding: 7rem 3rem;
+  position: relative;
+}
+.service-block:nth-child(even) { background: var(--white); }
+.service-block:nth-child(odd) { background: var(--off-white); }
+
+.service-block-inner {
+  max-width: 1160px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1.4fr;
+  gap: 6rem; align-items: start;
+}
+.service-block-inner.rev { direction: rtl; }
+.service-block-inner.rev > * { direction: ltr; }
+
+.service-block-num {
+  font-family: var(--font-display);
+  font-size: 120px; font-weight: 300; line-height: 1;
+  color: rgba(10,31,68,0.06); letter-spacing: -0.04em;
+  margin-bottom: -1rem;
+}
+
+.service-block-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 300; line-height: 1.1;
+  color: var(--navy);
+}
+.service-block-title em { font-style: italic; color: var(--gold); }
+
+.service-block-desc {
+  margin-top: 1.5rem;
+  font-size: 14px; color: var(--muted);
+  line-height: 2.1; letter-spacing: 0.05em;
+}
+
+.service-items {
+  display: flex; flex-direction: column; gap: 0;
+  margin-top: 2.5rem;
+  border: 1px solid rgba(10,31,68,0.1);
+}
+
+.service-item {
+  padding: 1.4rem 1.8rem;
+  border-bottom: 1px solid rgba(10,31,68,0.07);
+  display: flex; gap: 1rem; align-items: flex-start;
+}
+.service-item:last-child { border-bottom: none; }
+
+.service-item-dot {
+  width: 6px; height: 6px;
+  background: var(--gold); border-radius: 50%;
+  margin-top: 7px; flex-shrink: 0;
+}
+
+.service-item-content {}
+.service-item-name {
+  font-size: 14px; font-weight: 700;
+  color: var(--navy); letter-spacing: 0.02em;
+  margin-bottom: 0.3rem;
+}
+.service-item-detail {
+  font-size: 12px; color: var(--muted);
+  letter-spacing: 0.04em; line-height: 1.8;
+}
+
+.service-visual {
+  background: var(--navy);
+  aspect-ratio: 4/3;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.service-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(
+      45deg, rgba(184,154,80,0.05) 0, rgba(184,154,80,0.05) 1px,
+      transparent 1px, transparent 20px
+    );
+}
+.service-visual-label {
+  font-family: var(--font-display);
+  font-size: 64px; font-weight: 300;
+  color: rgba(255,255,255,0.08); letter-spacing: 0.05em;
+  position: relative; z-index: 1;
+  text-align: center; line-height: 1.2;
+}
+.service-visual-label em {
+  display: block; font-size: 14px;
+  font-family: var(--font-mono);
+  color: var(--gold); letter-spacing: 0.3em;
+  font-style: normal; margin-top: 0.5rem;
+}
+
+/* Navy block */
+.service-block-navy {
+  background: var(--navy) !important;
+  padding: 7rem 3rem;
+}
+.service-block-navy .service-block-num { color: rgba(255,255,255,0.04); }
+.service-block-navy .service-block-title { color: var(--white); }
+.service-block-navy .service-block-desc { color: rgba(255,255,255,0.5); }
+.service-block-navy .service-items { border-color: rgba(184,154,80,0.15); }
+.service-block-navy .service-item { border-color: rgba(255,255,255,0.06); }
+.service-block-navy .service-item-name { color: var(--white); }
+.service-block-navy .service-item-detail { color: rgba(255,255,255,0.4); }
+.service-block-navy .service-visual {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(184,154,80,0.2);
+}
+
+@media (max-width: 960px) {
+  .service-block { padding: 5rem 1.5rem; }
+  .service-block-navy { padding: 5rem 1.5rem; }
+  .service-block-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .service-block-inner.rev { direction: ltr; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <span class="label">Services</span>
+    <h1 class="section-title">事業<em style="font-style:italic;color:var(--gold-light)">内容</em></h1>
+  </div>
+  <div class="page-hero-bg-text">Services</div>
+</div>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">OFFSET PRINT<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">ON DEMAND<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">DTP DESIGN<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">BOOKBINDING<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">WEB MEDIA<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">VARIABLE PRINT<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">OFFSET PRINT<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">ON DEMAND<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">DTP DESIGN<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">BOOKBINDING<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">WEB MEDIA<span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">VARIABLE PRINT<span class="marquee-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- PRINTING -->
+<div class="service-block" id="offset">
+  <div class="service-block-inner">
+    <div>
+      <div class="service-block-num">01</div>
+      <h2 class="service-block-title">印刷<em>事業</em></h2>
+      <p class="service-block-desc">
+        オフセット印刷・オンデマンド印刷・カラー新聞輪転印刷・バリアブル印刷等に対応。出版物からビジネス印刷、特殊印刷まで幅広くご対応いたします。
+      </p>
+      <div class="service-items">
+        <div class="service-item">
+          <div class="service-item-dot"></div>
+          <div class="service-item-content">
+            <div class="service-item-name">出版物</div>
+            <div class="service-item-detail">書籍（記念誌・論文・自費出版）、雑誌（同門会誌・会報誌・商用雑誌）、新聞（業界新聞・学校新聞）</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-item-dot"></div>
+          <div class="service-item-content">
+            <div class="service-item-name">ビジネス印刷・販促物</div>
+            <div class="service-item-detail">名刺・チラシ・ポスター・DM・各種カード・包装紙・カレンダー・パンフレット・表彰状・募集要項・受験票等</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-item-dot"></div>
+          <div class="service-item-content">
+            <div class="service-item-name">事務用印刷物</div>
+            <div class="service-item-detail">封筒・メモ・ノート帳・伝票・複写式伝票（カーボン）等</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-item-dot"></div>
+          <div class="service-item-content">
+            <div class="service-item-name">特殊印刷</div>
+            <div class="service-item-detail">横断幕・パネル・クリアファイル・シール・ラベル印刷、イベント関連、ノベルティグッズ対応</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="service-visual">
+      <div class="service-visual-label">
+        PRINT<br>
+        <em>Printing</em>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DTP -->
+<div class="service-block service-block-navy" id="dtp">
+  <div class="service-block-inner rev">
+    <div>
+      <div class="service-block-num">02</div>
+      <h2 class="service-block-title">DTP・<em>デザイン</em></h2>
+      <p class="service-block-desc">
+        版下作成から組版、グラフィックデザイン、ロゴ・キャラクター制作まで。JAGAT認証DTPエキスパート（マイスター）が高品質な制作物をご提供します。
+      </p>
+      <div class="service-items">
+        <div class="service-item">
+          <div class="service-item-dot"></div>
+          <div class="service-item-content">
+            <div class="service-item-name">版下作成</div>
+            <div class="service-item-detail">書籍・新聞・雑誌組版、画像調整、データチェック等</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-item-dot"></div>
+          <div class="service-item-content">
+            <div class="service-item-name">グラフィックデザイン</div>
+            <div class="service-item-detail">名刺・封筒・ポスター・フライヤー・パッケージ・ロゴ・キャラクター</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-item-dot"></div>
+          <div class="service-item-content">
+            <div class="service-item-name">アンケート集計</div>
+            <div class="service-item-detail">データベースフォーマット作成・集計作業・報告書作成</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-item-dot"></div>
+          <div class="service-item-content">
+            <div class="service-item-name">企画・ディレクション</div>
+            <div class="service-item-detail">企画・提案・ディレクション・工程管理等</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="service-visual">
+      <div class="service-visual-label">
+        DTP<br>
+        <em>Design</em>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEIHON -->
+<div class="service-block" id="seihon">
+  <div class="service-block-inner">
+    <div>
+      <div class="service-block-num">03</div>
+      <h2 class="service-block-title">製本・<em>発送</em></h2>
+      <p class="service-block-desc">
+        中綴じ・無線・アジロ綴じ等の各種製本に対応。折り加工・穴あけ・ミシン等の緒加工も承ります。工場併設の発送部門で仕分け封入から梱包発送まで一貫対応可能です。
+      </p>
+      <div class="service-items">
+        <div class="service-item">
+          <div class="service-item-dot"></div>
+          <div class="service-item-content">
+            <div class="service-item-name">製本</div>
+            <div class="service-item-detail">中綴じ・無線綴じ・アジロ綴じ等に対応</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-item-dot"></div>
+          <div class="service-item-content">
+            <div class="service-item-name">仕上げ加工</div>
+            <div class="service-item-detail">各種折り加工・穴あけ・ミシン等 緒加工対応</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-item-dot"></div>
+          <div class="service-item-content">
+            <div class="service-item-name">発送部門（工場併設）</div>
+            <div class="service-item-detail">仕分け封入、梱包発送業務一式対応可能</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="service-visual">
+      <div class="service-visual-label">
+        BIND<br>
+        <em>Bookbinding</em>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEDIA -->
+<div class="service-block service-block-navy" id="media">
+  <div class="service-block-inner rev">
+    <div>
+      <div class="service-block-num">04</div>
+      <h2 class="service-block-title">メディア<em>事業</em></h2>
+      <p class="service-block-desc">
+        ウェブサイト作成・運営・保守管理からECサイト制作・電子ブック制作、動画撮影・編集まで、デジタルメディアを総合的にサポートします。
+      </p>
+      <div class="service-items">
+        <div class="service-item">
+          <div class="service-item-dot"></div>
+          <div class="service-item-content">
+            <div class="service-item-name">ウェブサイト</div>
+            <div class="service-item-detail">ウェブサイト作成・運営・保守管理、バナー作成</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-item-dot"></div>
+          <div class="service-item-content">
+            <div class="service-item-name">ECサイト・電子ブック</div>
+            <div class="service-item-detail">ECサイト制作・電子ブック制作</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-item-dot"></div>
+          <div class="service-item-content">
+            <div class="service-item-name">動画制作</div>
+            <div class="service-item-detail">動画撮影・編集</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="service-visual">
+      <div class="service-visual-label">
+        WEB<br>
+        <em>Media</em>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="section" style="background:var(--gold-pale);text-align:center">
+  <div class="section-inner">
+    <span class="label" style="display:block;text-align:center">Get in Touch</span>
+    <h2 class="section-title" style="text-align:center">ご用件をお気軽に<em>ご相談</em>ください</h2>
+    <p style="margin-top:1.5rem;font-size:14px;color:var(--muted);line-height:2;letter-spacing:0.05em">
+      お見積もり・ご相談は無料です。まずはお気軽にお問い合わせください。
+    </p>
+    <div style="margin-top:2.5rem;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap">
+      <a href="otoiawase.html" class="btn-gold">お問い合わせフォーム →</a>
+      <a href="qanda.html" class="btn-outline-gold">よくある質問</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="nav_footer.js"></script>
+</body>
+</html>
